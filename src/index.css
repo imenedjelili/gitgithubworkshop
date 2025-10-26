@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Cosmic Background Colors */
+    --background: 260 50% 8%;
+    --foreground: 140 100% 95%;
+
+    /* Card & Surface Colors */
+    --card: 260 45% 12%;
+    --card-foreground: 140 100% 95%;
+
+    --popover: 260 50% 10%;
+    --popover-foreground: 140 100% 95%;
+
+    /* Time Stone Green - Primary */
+    --primary: 140 100% 60%;
+    --primary-foreground: 260 50% 8%;
+    --primary-glow: 140 100% 70%;
+    
+    /* Doctor Strange Orange Portal */
+    --portal-orange: 25 100% 50%;
+    --portal-orange-glow: 30 100% 60%;
+    --portal-amber: 35 100% 55%;
+
+    /* Mystical Purple - Secondary */
+    --secondary: 270 60% 50%;
+    --secondary-foreground: 140 100% 95%;
+
+    /* Muted Cosmic */
+    --muted: 260 30% 20%;
+    --muted-foreground: 140 30% 70%;
+
+    /* Neon Cyan Accent */
+    --accent: 180 100% 50%;
+    --accent-foreground: 260 50% 8%;
+
+    /* Destructive Red */
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 140 100% 95%;
+
+    /* Borders & Inputs */
+    --border: 260 40% 25%;
+    --input: 260 40% 20%;
+    --ring: 140 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(260, 50%, 8%) 0%, hsl(270, 60%, 15%) 50%, hsl(260, 50%, 8%) 100%);
+    --gradient-time-stone: radial-gradient(circle, hsl(140, 100%, 60%) 0%, hsl(140, 80%, 40%) 50%, transparent 70%);
+    --gradient-mystical: linear-gradient(90deg, hsl(270, 60%, 50%) 0%, hsl(180, 100%, 50%) 100%);
+    --gradient-portal: radial-gradient(ellipse at center, hsl(140, 100%, 40%) 0%, hsl(180, 100%, 30%) 40%, transparent 70%);
+
+    /* Shadows & Glows */
+    --glow-time-stone: 0 0 30px hsl(140, 100%, 60% / 0.6), 0 0 60px hsl(140, 100%, 60% / 0.3);
+    --glow-mystical: 0 0 20px hsl(270, 60%, 50% / 0.5), 0 0 40px hsl(270, 60%, 50% / 0.2);
+    --glow-accent: 0 0 15px hsl(180, 100%, 50% / 0.6);
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-mystical: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@layer utilities {
+  .font-mystical {
+    font-family: 'Orbitron', sans-serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .text-glow-green {
+    text-shadow: 0 0 20px hsl(140, 100%, 60% / 0.8), 0 0 40px hsl(140, 100%, 60% / 0.4);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 15px hsl(180, 100%, 50% / 0.8), 0 0 30px hsl(180, 100%, 50% / 0.4);
+  }
+
+  .glow-time-stone {
+    box-shadow: var(--glow-time-stone);
+  }
+
+  .glow-mystical {
+    box-shadow: var(--glow-mystical);
+  }
+
+  .gradient-cosmic {
+    background: var(--gradient-cosmic);
+  }
+
+  .gradient-time-stone {
+    background: var(--gradient-time-stone);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-portal {
+    animation: portal-spin 20s linear infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 30px hsl(140, 100%, 60% / 0.6), 0 0 60px hsl(140, 100%, 60% / 0.3);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 50px hsl(140, 100%, 60% / 0.8), 0 0 100px hsl(140, 100%, 60% / 0.5);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes portal-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
